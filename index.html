@@ -474,7 +474,7 @@ tr.dec td{font:800 18px "Saira Condensed",sans-serif;color:var(--gold);border-bo
 <div class="sheet" id="coachSheet" hidden><div class="in" role="dialog" aria-label="Coach tribute"><h3><span id="csName"></span> <button id="csX">Close</button></h3><p class="note" id="csRole" style="margin:0 0 8px"></p><div id="csBody"></div></div></div>
 <div class="sheet" id="howSheet" hidden><div class="in" role="dialog" aria-label="How ratings work"><h3>How ratings work <button id="howX">Close</button></h3>
 <p><b>Question your rating? Don't take it personally!</b> Ratings are built from the records Claude could find online: All-UAA honors, NSCAA awards, the program's career leaderboards and box scores.</p>
-<h4>Rating</h4><p>Everyone starts at 70, then adds:</p><ul><li>+1 per season played, up to +4</li><li>All-UAA: MVP or Player of the Year +6, 1st team +4, 2nd team +3, honorable mention or Rookie of the Year +2. Before the UAA, All-PAC picks count +3 each (PAC MVP +6). Up to +12 combined</li><li>NSCAA: All-Region +3 or All-American +6</li><li>+1 per UAA title season, up to +4</li><li>+1 per NCAA Tournament season, up to +4, and +3 for a Final Four season</li><li>Program records: a top-5 spot in career points, goals, assists or saves +4, top 15 +3, top 30 +2</li></ul><p>Highest possible: 99.</p>
+<h4>Rating</h4><p>Everyone starts at 70, then adds:</p><ul><li>+1 per season played, up to +4</li><li>All-UAA: MVP or Player of the Year +6, 1st team +4, 2nd team +3, honorable mention or Rookie of the Year +2. Before the UAA, All-PAC picks count +3 each (PAC MVP +6). Up to +12 combined</li><li>NSCAA: All-Region +3 or All-American +6</li><li>+1 per UAA title season, up to +4</li><li>+1 per NCAA Tournament season, up to +4, and +3 for a Final Four season</li><li>Program records: a top-5 spot in career points, goals, assists or saves +4, top 15 +3, top 30 +2</li><li>CMU Athletics Hall of Fame +2</li></ul><p>Team credits (UAA titles, NCAA Tournaments, Final Four) can lift a rating to 90 but not past it, so the 90s come from individual honors.</p><p>Highest possible: 99.</p>
 <h4>Skills</h4><ul><li>Power: rating + 1 per 5 career goals, up to +6</li><li>Accuracy: rating + 1 per 4 career assists, up to +6</li><li>Composure: rating + 2 per season after the first, up to +6</li></ul>
 <h4>Keepers</h4><p>Rating + 1 per point of career save percentage above 70%, up to +6.</p>
 <h4>Teams</h4><p>A team's rating is the average of its five kickers and its keeper. Gear from Beckman's Store adds to skills during matches.</p></div></div>
@@ -1044,25 +1044,34 @@ function goalsAssists(n){const rn=REC_ALIAS[n]||n,C=CAREER[rn],G=GOALS[rn],A=ASS
   return[C?C[2]:G?G[1]:S?S[1]:0,C?C[3]:A?A[1]:S?S[2]:0]}
 function rateOpen(p){
   if(p.sample){p.rating=72;p.why=[['Sample player',72]];if(p.pos==='Keeper'){p.ref=72;p.pwr=p.acc=p.cmp=0}else p.pwr=p.acc=p.cmp=72;p.skillWhy={};return}
-  const seas=(p.seasons&&p.seasons.length?p.seasons:(p.hy||[])),ns=Math.min(4,new Set(seas).size);
+  const seas=(p.seasons&&p.seasons.length?p.seasons:(p.hy||[])),ys=[...new Set(seas)],ns=Math.min(4,ys.length);
   const hon=REAL[p.name]?Math.min(12,REAL[p.name].h.reduce((a,h)=>a+(RPTS[h[1]]||0),0)):0;
+  const pac=Math.min(pacPts(p.name),12-hon);
   const nat=NAT[p.name]?(NAT[p.name].aa.length?6:NAT[p.name].rg.length?3:0):0;
-  const ti=Math.min(4,[...new Set(seas)].filter(y=>UAA_TITLES[y]).length);
-  const why=[['Start',70]];if(ns)why.push([ns>1?'seasons':'season',ns]);if(hon)why.push(['All-UAA',hon]);
-  const pac=Math.min(pacPts(p.name),12-hon);if(pac)why.push(['All-PAC',pac]);
-  if(nat)why.push([nat===6?'All-American':'All-Region',nat]);if(ti)why.push([ti>1?'UAA titles':'UAA title',ti]);
   const rn=REC_ALIAS[p.name]||p.name,recs=[[CAREER[rn],'points'],[GOALS[rn],'goals'],[ASSISTS[rn],'assists'],[SAVES[rn],'saves']].filter(x=>x[0]).map(x=>[x[0][0],x[1]]).sort((a,b)=>a[0]-b[0]);
-  const rec=recs.length?(recs[0][0]<=5?4:recs[0][0]<=15?3:recs[0][0]<=30?2:0):0;if(rec)why.push([`career record (No. ${recs[0][0]} in ${recs[0][1]})`,rec]);
-  const nc=Math.min(4,[...new Set(seas)].filter(y=>NCAA_YEARS.includes(y)).length),f4=[...new Set(seas)].some(y=>FINAL4[y])?3:0;
-  if(nc)why.push([nc>1?'NCAA Tournaments':'NCAA Tournament',nc]);if(f4)why.push(['Final Four',f4]);
-  let r=Math.min(99,70+ns+hon+pac+nat+ti+rec+nc+f4);
-  if(p.pos==='Keeper'){const k=SAVES[REC_ALIAS[p.name]||p.name];let sv=0;if(k){sv=clamp(Math.floor((k[1]/(k[1]+k[2])-0.70)*100),0,6);if(sv)why.push([`saves (${(k[1]/(k[1]+k[2])*100).toFixed(1)}%)`,sv])}
-    r=Math.min(99,r+sv);p.rating=p.ref=r;p.pwr=p.acc=p.cmp=0;p.why=why;p.skillWhy={};return}
+  const rec=recs.length?(recs[0][0]<=5?4:recs[0][0]<=15?3:recs[0][0]<=30?2:0):0;
+  const hof=HOF[p.name]?2:0,npy=NPOY[p.name]?3:0;
+  const why=[['Start',70]];if(ns)why.push([ns>1?'seasons':'season',ns]);if(hon)why.push(['All-UAA',hon]);if(pac)why.push(['All-PAC',pac]);
+  if(nat)why.push([nat===6?'All-American':'All-Region',nat]);if(npy)why.push([NPOY[p.name],npy]);if(rec)why.push([`career record (No. ${recs[0][0]} in ${recs[0][1]})`,rec]);if(hof)why.push([`Hall of Fame (${HOF[p.name]})`,hof]);
+  let sv=0;if(p.pos==='Keeper'){const k=SAVES[rn];if(k){sv=clamp(Math.floor((k[1]/(k[1]+k[2])-0.70)*100),0,6);if(sv)why.push([`saves (${(k[1]/(k[1]+k[2])*100).toFixed(1)}%)`,sv])}}
+  /* team credits can lift a rating to 90, not past it: the 90s come from individual honors */
+  const ind=70+ns+hon+pac+nat+npy+rec+hof+sv;
+  const ti=Math.min(4,ys.filter(y=>UAA_TITLES[y]).length),nc=Math.min(4,ys.filter(y=>NCAA_YEARS.includes(y)).length),f4=ys.some(y=>FINAL4[y])?3:0;
+  const team=[[ti,ti>1?'UAA titles':'UAA title'],[nc,nc>1?'NCAA Tournaments':'NCAA Tournament'],[f4,'Final Four']].filter(x=>x[0]);
+  const tsum=ti+nc+f4,applied=ind>=90?0:Math.min(tsum,90-ind);
+  if(applied===tsum)for(const[v,l]of team)why.push([l,v]);
+  else if(applied>0)why.push([`team credits (${team.map(([v,l])=>v+' '+l).join(', ')}; capped at 90)`,applied]);
+  p.teamNote=applied===0&&tsum?team.map(([v,l])=>v+' '+l).join(', '):'';
+  const r=Math.min(99,ind+applied);
+  if(p.pos==='Keeper'){p.rating=p.ref=r;p.pwr=p.acc=p.cmp=0;p.why=why;p.skillWhy={};return}
   const[g,a]=goalsAssists(p.name),bp=Math.min(6,Math.floor(g/5)),ba=Math.min(6,Math.floor(a/4)),bc=Math.min(6,2*Math.max(0,ns-1));
   p.rating=r;p.why=why;p.pwr=Math.min(99,r+bp);p.acc=Math.min(99,r+ba);p.cmp=Math.min(99,r+bc);
   p.skillWhy={pwr:bp?`+${bp} for ${g} goals`:'',acc:ba?`+${ba} for ${a} assists`:'',cmp:bc?`+${bc} for ${ns} seasons`:''}}
+/* CMU Athletics Hall of Fame; national player-of-the-year finishes (added once confirmed) */
+const HOF={'Adam Hibshman':2019,'Jonathan Browne':2022};
+const NPOY={};
 for(const c of COHORTS)for(const p of c.players)rateOpen(p);
-const whyText=p=>p.sample?'Sample player: 72 across the board':p.why.map(([l,v],i)=>i?`${v} ${l}`:`${v}`).join(' + ')+` = ${p.rating}`;
+const whyText=p=>p.sample?'Sample player: 72 across the board':p.why.map(([l,v],i)=>i?`${v} ${l}`:`${v}`).join(' + ')+` = ${p.rating}`+(p.teamNote?` (team credits: ${p.teamNote}, don't count above 90)`:'');
 const TROPHY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v3h3v2a5 5 0 0 1-4.6 5A5 5 0 0 1 13 15.9V18h3v3H8v-3h3v-2.1A5 5 0 0 1 8.6 13 5 5 0 0 1 4 8V6h3zM4 8a3 3 0 0 0 3 3V8zm16 0h-3v3a3 3 0 0 0 3-3z" fill="#1d1e22"/></svg>';
 const teamReal=c=>c.players.filter(p=>p.real);
 /* NSCAA All-America / All-Region honorees on a team */
