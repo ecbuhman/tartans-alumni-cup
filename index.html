@@ -474,7 +474,7 @@ tr.dec td{font:800 18px "Saira Condensed",sans-serif;color:var(--gold);border-bo
 <div class="sheet" id="coachSheet" hidden><div class="in" role="dialog" aria-label="Coach tribute"><h3><span id="csName"></span> <button id="csX">Close</button></h3><p class="note" id="csRole" style="margin:0 0 8px"></p><div id="csBody"></div></div></div>
 <div class="sheet" id="howSheet" hidden><div class="in" role="dialog" aria-label="How ratings work"><h3>How ratings work <button id="howX">Close</button></h3>
 <p><b>Question your rating? Don't take it personally!</b> Ratings are built from the records Claude could find online: All-UAA honors, NSCAA awards, the program's career leaderboards and box scores.</p>
-<h4>Rating</h4><p>Everyone starts at 70, then adds:</p><ul><li>+1 per season played, up to +4</li><li>All-UAA: MVP or Player of the Year +6, 1st team +4, 2nd team +3, honorable mention or Rookie of the Year +2. Before the UAA, All-PAC picks count +3 each (PAC MVP +6). Up to +12 combined</li><li>NSCAA: All-Region +3 or All-American +6</li><li>+1 per UAA title season, up to +4</li><li>+1 per NCAA Tournament season, up to +3, and +3 for a Final Four season</li><li>Program records: a top-5 spot in career points, goals, assists or saves +4, top 15 +3, top 30 +2</li></ul><p>Highest possible: 99.</p>
+<h4>Rating</h4><p>Everyone starts at 70, then adds:</p><ul><li>+1 per season played, up to +4</li><li>All-UAA: MVP or Player of the Year +6, 1st team +4, 2nd team +3, honorable mention or Rookie of the Year +2. Before the UAA, All-PAC picks count +3 each (PAC MVP +6). Up to +12 combined</li><li>NSCAA: All-Region +3 or All-American +6</li><li>+1 per UAA title season, up to +4</li><li>+1 per NCAA Tournament season, up to +4, and +3 for a Final Four season</li><li>Program records: a top-5 spot in career points, goals, assists or saves +4, top 15 +3, top 30 +2</li></ul><p>Highest possible: 99.</p>
 <h4>Skills</h4><ul><li>Power: rating + 1 per 5 career goals, up to +6</li><li>Accuracy: rating + 1 per 4 career assists, up to +6</li><li>Composure: rating + 2 per season after the first, up to +6</li></ul>
 <h4>Keepers</h4><p>Rating + 1 per point of career save percentage above 70%, up to +6.</p>
 <h4>Teams</h4><p>A team's rating is the average of its five kickers and its keeper. Gear from Beckman's Store adds to skills during matches.</p></div></div>
@@ -1053,7 +1053,7 @@ function rateOpen(p){
   if(nat)why.push([nat===6?'All-American':'All-Region',nat]);if(ti)why.push([ti>1?'UAA titles':'UAA title',ti]);
   const rn=REC_ALIAS[p.name]||p.name,recs=[[CAREER[rn],'points'],[GOALS[rn],'goals'],[ASSISTS[rn],'assists'],[SAVES[rn],'saves']].filter(x=>x[0]).map(x=>[x[0][0],x[1]]).sort((a,b)=>a[0]-b[0]);
   const rec=recs.length?(recs[0][0]<=5?4:recs[0][0]<=15?3:recs[0][0]<=30?2:0):0;if(rec)why.push([`career record (No. ${recs[0][0]} in ${recs[0][1]})`,rec]);
-  const nc=Math.min(3,[...new Set(seas)].filter(y=>NCAA_YEARS.includes(y)).length),f4=[...new Set(seas)].some(y=>FINAL4[y])?3:0;
+  const nc=Math.min(4,[...new Set(seas)].filter(y=>NCAA_YEARS.includes(y)).length),f4=[...new Set(seas)].some(y=>FINAL4[y])?3:0;
   if(nc)why.push([nc>1?'NCAA Tournaments':'NCAA Tournament',nc]);if(f4)why.push(['Final Four',f4]);
   let r=Math.min(99,70+ns+hon+pac+nat+ti+rec+nc+f4);
   if(p.pos==='Keeper'){const k=SAVES[REC_ALIAS[p.name]||p.name];let sv=0;if(k){sv=clamp(Math.floor((k[1]/(k[1]+k[2])-0.70)*100),0,6);if(sv)why.push([`saves (${(k[1]/(k[1]+k[2])*100).toFixed(1)}%)`,sv])}
