@@ -406,7 +406,7 @@ tr.dec td{font:800 18px "Saira Condensed",sans-serif;color:var(--gold);border-bo
           <p><b>Shooting:</b> swipe up from the ball toward the goal. Flick harder to lift it, and curve your swipe to bend it. Corners are hard to save, but you might hit the post.</p>
           <p><b>Keeping:</b> tap the part of the goal you want to dive to, before the ball gets there.</p>
         </div>
-        <p class="note">Squads from 1987 on are built from Tartans All-UAA honorees, with sample players filling out smaller squads and the early '80s and mid '20s. Coaches Gaudioso, Lujan and Bowman lead the teams from their years.</p>
+        <p class="note">Squads are built from Tartans All-UAA honorees, the program record book and box scores. Teammates whose careers overlapped can shoot for each other's teams. Coaches Gaudioso, Lujan and Bowman lead the teams from their years.</p>
         <button class="howlink" data-how>How ratings work</button>
       </section>
     </div>
@@ -477,7 +477,7 @@ tr.dec td{font:800 18px "Saira Condensed",sans-serif;color:var(--gold);border-bo
 <h4>Rating</h4><p>Everyone starts at 70, then adds:</p><ul><li>+1 per season played, up to +4</li><li>All-UAA: MVP or Player of the Year +6, 1st team +4, 2nd team +3, honorable mention or Rookie of the Year +2, up to +12</li><li>NSCAA: All-Region +3 or All-American +6</li><li>+1 per UAA title season, up to +4</li><li>Program records: a top-5 spot in career points, goals, assists or saves +4, top 15 +3, top 30 +2</li></ul><p>Highest possible: 99.</p>
 <h4>Skills</h4><ul><li>Power: rating + 1 per 5 career goals, up to +6</li><li>Accuracy: rating + 1 per 4 career assists, up to +6</li><li>Composure: rating + 2 per season after the first, up to +6</li></ul>
 <h4>Keepers</h4><p>Rating + 1 per point of career save percentage above 70%, up to +6.</p>
-<h4>Teams</h4><p>A team's rating is the average of its five kickers and its keeper. Sample players fill out thin squads at 72. Gear from Beckman's Store adds to skills during matches.</p></div></div>
+<h4>Teams</h4><p>A team's rating is the average of its five kickers and its keeper. Gear from Beckman's Store adds to skills during matches.</p></div></div>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -774,7 +774,7 @@ function seasonsOf(p){if(!p.played)return[];const m=p.played.match(/^(\d{4})–(
     for(const k of COHORTS){const n=p.seasons.filter(y=>y>=k.y0&&y<=k.y1).length;if(n>bn||(n===bn&&n>0&&last>=k.y0&&last<=k.y1)){best=k;bn=n}}
     const here=p.seasons.filter(y=>y>=c.y0&&y<=c.y1).length;if(best!==c&&(bn>here||(bn===here&&last>=best.y0&&last<=best.y1)))moves.push([p,c,best])}
   for(const[p,from,to]of moves){from.players.splice(from.players.indexOf(p),1);to.players.push(p)}
-  for(const c of COHORTS){c.realCount=c.players.filter(p=>p.real).length;c.fill();for(const p of c.players)if(p.sample){applyBio(p);p.seasons=[]}}})();
+  for(const c of COHORTS){c.realCount=c.players.filter(p=>p.real).length;for(const p of c.players)if(p.sample){applyBio(p);p.seasons=[]}}})();
 /* career scoring leaders shoot like it: power and accuracy scale with career points, and they lead their team's card list */
 for(const c of COHORTS)for(const p of c.players){const rn=REC_ALIAS[p.name]||p.name,gl=GOALS[rn];if(gl&&!CAREER[rn]&&p.pos!=='Keeper'){p.pwr=Math.max(p.pwr,Math.round(80+gl[1]/58*14));p.acc=Math.max(p.acc,80);p.top=Math.max(p.top||0,1+gl[1]/5)}
   {const h=NAT[p.name];if(h){const b=h.aa.length*3+Math.min(3,h.rg.length);if(p.pos==='Keeper')p.ref=Math.min(95,(p.ref||0)+Math.min(3,b));else{p.pwr=Math.min(97,p.pwr+Math.min(2,b));p.acc=Math.min(97,p.acc+Math.min(2,b));p.cmp=Math.min(97,p.cmp+Math.min(4,b))}p.top=Math.max(p.top||0,1)+h.aa.length*2+h.rg.length*.5}}
@@ -976,7 +976,7 @@ const COTY={'Nick Gaudioso':[1992,2000,2001,2004],'Arron Lujan':[2009,2012]};
 let myC=COHORTS.find(c=>c.id==='e2000'),opSel=COHORTS.find(c=>c.id==='l1990'),opC=null;
 const opts=sel=>DECADES.map(d=>`<optgroup label="${esc(d.name)}">${COHORTS.filter(c=>c.dec===d).map(c=>`<option value="${c.id}"${c===sel?' selected':''}>${esc(c.name)} (${c.years})</option>`).join('')}</optgroup>`).join('');
 const byRank=(a,b)=>(b.rating||0)-(a.rating||0)||((b.pwr+b.acc+b.cmp)-(a.pwr+a.acc+a.cmp))||a.name.localeCompare(b.name);
-const shooters=c=>c.players.filter(p=>p.pos!=='Keeper').sort(byRank).slice(0,5);
+const shooters=c=>kickersOf(c);
 /* chosen goalkeeper per team (saved on this device); any outfield player can be an emergency keeper */
 const GKEY='tartans-shootout-keepers';
 let GKSEL=(()=>{try{return JSON.parse(localStorage.getItem(GKEY))||{}}catch(e){return{}}})();
@@ -995,9 +995,9 @@ function highlights(c){
   const real=c.players.filter(p=>p.real),out=[];
   for(const y of teamTitles(c))out.push(`🏆 ${y} UAA Champions${UAA_TITLES[y].t.startsWith('Co')?' (shared'+UAA_TITLES[y].t.slice(12)+')':''}: ${UAA_TITLES[y].n}`);
   const known=c.players.filter(p=>!p.sample);
-  if(!real.length)out.push(c.y0<1987?(known.length?`Carnegie Mellon joined the UAA in 1987, so there are no All-UAA honors from these years. ${known.length} real Tartans from the record book${known.length<8?', with sample players filling out the squad':''}.`:'Carnegie Mellon joined the UAA in 1987, so there are no All-UAA honors from these years yet. A sample squad plays for now.'):'The All-UAA list runs through 2023, so a sample squad plays for now.');
+  if(!real.length)out.push(c.y0<1987?(known.length?`Carnegie Mellon joined the UAA in 1987, so there are no All-UAA honors from these years. ${known.length} Tartans from the record book.`:'Carnegie Mellon joined the UAA in 1987, so there are no All-UAA honors from these years yet. A sample squad plays for now.'):'The All-UAA list runs through 2023, so a sample squad plays for now.');
   else{
-    out.push(`${real.length} All-UAA ${real.length===1?'honoree':'honorees'}`+(real.length<5?', with sample players filling out the squad':''));
+    out.push(`${real.length} All-UAA ${real.length===1?'honoree':'honorees'}`);
     for(const p of real){const g={};for(const[y,k]of REAL[p.name].h)if(k==='MVP'||k==='POY'||k==='ROY')(g[k]=g[k]||[]).push(y);
       for(const k in g)out.push(`${p.name}: ${LBL[k]} ${g[k].join(', ')}`)}
     const top=real[0],sel=REAL[top.name].h.filter(h=>h[1]==='1'||h[1]==='2'||h[1]==='HM').length;
@@ -1094,7 +1094,8 @@ const GUESTS={};function guestsOf(c){if(GUESTS[c.id])return GUESTS[c.id];
   return GUESTS[c.id]=COHORTS.filter(k=>k!==c).flatMap(k=>k.players.filter(p=>!p.sample&&p.pos!=='Keeper'&&(p.seasons||[]).some(y=>y>=c.y0&&y<=c.y1)).map(p=>Object.assign({},p,{guest:k.name}))).sort(byRank)}
 function kickersOf(c){const all=[...outfield(c),...guestsOf(c)],names=LINEUP[c.id];
   if(names&&names.length===5){const ps=names.map(n=>all.find(p=>p.name===n)).filter(Boolean);if(ps.length===5)return ps}
-  return all.slice(0,5)}
+  return bestFive(c)}
+function bestFive(c){const own=outfield(c);return(own.length>=5?own.slice(0,5):[...own,...guestsOf(c)].slice(0,5)).sort(byRank)}
 let setupStep=1;
 function goStep(n){setupStep=n;for(const k of[1,2,3])$('st'+k).hidden=k!==n;
   [...$('prog').children].forEach((x,i)=>x.classList.toggle('on',i<n));renderSetup();
@@ -1140,7 +1141,7 @@ function renderK(){const c=myC;
 $('kickers').addEventListener('click',e=>{if(e.target.id!=='chK')return;kPick=kickersOf(myC).map(p=>p.name);renderK();$('kSheet').hidden=false;$('kX').focus()});
 $('kList').addEventListener('click',e=>{const b=e.target.closest('.mrow');if(!b)return;const n=b.dataset.n,i=kPick.indexOf(n);
   if(i>=0)kPick.splice(i,1);else if(kPick.length<5)kPick.push(n);renderK()});
-$('kReset').addEventListener('click',()=>{kPick=outfield(myC).slice(0,5).map(p=>p.name);renderK()});
+$('kReset').addEventListener('click',()=>{kPick=bestFive(myC).map(p=>p.name);renderK()});
 $('kSave').addEventListener('click',()=>{if(kPick.length!==5)return;LINEUP[myC.id]=[...kPick];saveLineup();$('kSheet').hidden=true;renderSetup()});
 $('kX').addEventListener('click',()=>{$('kSheet').hidden=true});
 $('kSheet').addEventListener('click',e=>{if(e.target.id==='kSheet')$('kSheet').hidden=true});
@@ -1186,6 +1187,7 @@ function renderCards(){const c=COHORTS.find(x=>x.id===$('cohortSel').value)||COH
    <div class="pbody"><h3>${esc(p.name)}</h3><p class="meta">${p.sample?esc(p.yrs):[p.played?`Played ${esc(p.played)}`:'',p.grad?`Class of ${esc(p.grad)}`:''].filter(Boolean).join(' · ')||esc(p.yrs)}${p.nick?` · “${esc(p.nick)}”`:''}</p>${p.aw?`<p class="aw"><b>Awards</b> ${esc(p.aw)}</p>`:''}${p.hl?`<p class="hl">${esc(p.hl)}</p>`:''}
    <p class="why"><b>Rating ${p.rating}</b> ${esc(whyText(p))}</p>
    ${st.map(([l,v,w])=>`<div class="bar"><span>${l}</span><div><i style="width:${v}%"></i></div><span>${v}</span></div>${w?`<p class="bwhy">${esc(w)}</p>`:''}`).join('')}<button class="howbtn" data-how>How ratings work</button></div></article>`}).join('');
+  {const R={e1980:"early '80s",l1980:"late '80s"}[c.id];if(R)$('cards').insertAdjacentHTML('beforeend',`<article class="pcard recruit"><div class="ptop" style="--k:#3a3d44;--kn:#ffd54a;background-image:${plaid}"><span class="n">?</span><span class="pos">Roster spot open</span></div><div class="pbody"><h3>Recruiting</h3><p class="meta">${esc(c.name)} · ${esc(c.years)}</p><p class="hl">Played for the Tartans in the ${R}? Share your name, years and position in the alumni WhatsApp channel, and we'll add your card.</p></div></article>`)}
   $('cards').scrollTo({left:0})}
 $('cohortSel').addEventListener('change',renderCards);
 const step=d=>{const c=$('cards'),w=(c.firstElementChild?.offsetWidth||280)+12;c.scrollBy({left:d*w,behavior:'smooth'})};
