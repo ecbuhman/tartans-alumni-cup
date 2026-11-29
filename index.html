@@ -222,6 +222,7 @@ header h1 button{all:unset;cursor:pointer}
 .arrow.l{left:-6px}.arrow.r{right:-6px}
 .arrow:hover{background:var(--red);border-color:#fff}
 .arrow:disabled{opacity:.25;cursor:default;background:rgba(10,10,12,.78)}
+.ephoto{margin:0;position:relative;cursor:pointer;background:#0d0d0f;aspect-ratio:16/10;-webkit-tap-highlight-color:transparent}.ephoto img{display:block;width:100%;height:100%;object-fit:contain}.ephoto figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 7px;font-size:11.5px;font-weight:600;line-height:1.25;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.78))}.ephoto .dots{position:absolute;top:8px;right:8px;display:flex;gap:4px;padding:4px 7px;border-radius:10px;background:rgba(0,0,0,.55)}.ephoto .dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55)}.ephoto .dots i.on{background:var(--gold)}
 .ecard{border-radius:16px;overflow:hidden;background:var(--panel);border:2px solid var(--line)}
 .ecard.sel{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
 .etop{padding:14px;display:flex;gap:12px;align-items:center;color:#fff;background-color:var(--k)}
@@ -1204,10 +1205,16 @@ function teamStar(c){const r=teamReal(c);
   const big=h.filter(x=>x[1]==='MVP'||x[1]==='POY').length,first=h.filter(x=>x[1]==='1').length;
   const t=big?`${big}× UAA ${h.some(x=>x[1]==='POY')?'Player of the Year':'MVP'}`:first?`${first}× All-UAA 1st team`:'All-UAA';
   return{name:p.name,tag:NAT[p.name]&&NAT[p.name].aa.length?`${t} · ${natTag(p.name)}`:t}}
+/* team photos shared by alumni; only the first loads with the card, the rest on tap */
+const TEAM_PHOTOS={e1980:[['team1983.jpg','1983 Tartans \u00b7 9\u20135']],
+ m1980:[['team1984.jpg','1984 Tartans \u00b7 11\u20132\u20131 \u00b7 PAC Champions'],['team1985.jpg','1985 Tartans \u00b7 12\u20134, a school record for wins'],['team1986.jpg','1986 Tartans']]};
+const photoFig=(id,i=0)=>{const L=TEAM_PHOTOS[id];if(!L)return'';const[src,cap]=L[i];
+  return `<figure class="ephoto" data-ph="${id}" data-i="${i}"><img src="${src}" alt="${esc(cap)}" loading="lazy" decoding="async"><figcaption>${esc(cap)}</figcaption>${L.length>1?`<div class="dots">${L.map((_,k)=>`<i${k===i?' class="on"':''}></i>`).join('')}</div>`:''}</figure>`};
+document.addEventListener('click',e=>{const f=e.target.closest('.ephoto');if(!f)return;e.stopPropagation();const L=TEAM_PHOTOS[f.dataset.ph];if(L.length<2)return;f.outerHTML=photoFig(f.dataset.ph,(+f.dataset.i+1)%L.length)},true);
 const teamCoty=c=>Object.entries(COTY).flatMap(([n,ys])=>ys.some(y=>y>=c.y0&&y<=c.y1)?[n]:[]);
 const gkName=p=>p?`${p.name}${p.nick&&!p.sample?` “${p.nick}”`:''}`:'';
 function teamCard(c,side){const gk=keeperOf(c);const s=teamStar(c),r=teamReal(c),ct=teamCoty(c),ti=teamTitles(c);
-  return `<div class="ecard${ti.length||Object.keys(FINAL4).some(y=>y>=c.y0&&y<=c.y1)?' champ':''}" data-id="${c.id}"><div class="etop" style="--k:${c.kit.shirt};background-image:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.42)),${plaid}"><span class="av">${coachSVG(c.coach)}</span><div><h3>${esc(c.name)}</h3><p>${c.years} · ${esc(c.coach.name)}</p></div></div>${Object.keys(FINAL4).filter(y=>y>=c.y0&&y<=c.y1).map(y=>`<div class="echamp">${TROPHY}<span>NCAA Final Four · ${y}<br><small>${esc(FINAL4[y])}</small></span></div>`).join('')}${ti.length?`<div class="echamp">${TROPHY}<span>${ti.length>1?ti.length+'× ':''}UAA Champions<br><small>${ti.map(y=>y+(UAA_TITLES[y].t.startsWith('Co')?' (shared)':'')).join(' · ')}</small></span></div>`:''}
+  return `<div class="ecard${ti.length||Object.keys(FINAL4).some(y=>y>=c.y0&&y<=c.y1)?' champ':''}" data-id="${c.id}"><div class="etop" style="--k:${c.kit.shirt};background-image:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.42)),${plaid}"><span class="av">${coachSVG(c.coach)}</span><div><h3>${esc(c.name)}</h3><p>${c.years} · ${esc(c.coach.name)}</p></div></div>${photoFig(c.id)}${Object.keys(FINAL4).filter(y=>y>=c.y0&&y<=c.y1).map(y=>`<div class="echamp">${TROPHY}<span>NCAA Final Four · ${y}<br><small>${esc(FINAL4[y])}</small></span></div>`).join('')}${ti.length?`<div class="echamp">${TROPHY}<span>${ti.length>1?ti.length+'× ':''}UAA Champions<br><small>${ti.map(y=>y+(UAA_TITLES[y].t.startsWith('Co')?' (shared)':'')).join(' · ')}</small></span></div>`:''}
   <div class="ebody"><div class="echips"><span class="echip rate">Rating <b>${teamRating(c)}</b></span><span class="echip">${r.length?`${r.length} All-UAA`:c.players.some(p=>!p.sample)?'Record-book squad':'Sample squad'}</span>${(()=>{const n=teamNat(c);return(n.aa.length?`<span class="echip aa">★ ${n.aa.length} All-American${n.aa.length>1?'s':''}</span>`:'')+(n.rg.length?`<span class="echip">${n.rg.length} All-Region</span>`:'')})()}${ct.length?`<span class="echip">Coach of the Year: ${esc(ct.join(', '))}</span>`:''}</div>
   ${s?`<div class="estar">Star: <b>${esc(s.name)}</b> · ${esc(s.tag)}</div>`:`<div class="estar">${c.y0<1987?'Before the UAA era, so a sample squad plays for now.':'Honors list runs through 2023, so a sample squad plays for now.'}</div>`}
   <div class="ekeep">In goal: <b>${esc(gkName(gk))}</b>${gk.sample?' · sample':''}</div>
