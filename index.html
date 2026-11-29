@@ -556,7 +556,7 @@ const HONORS=`1987|Kevin Jung:1;Eddie Park:1;Glen Hoogerwerf:HM
 1989|Eddie Park:1;Alan Hom:2
 1990|Alan Hom:1;Young Kang:2;Min Chong:2
 1991|Terence Sibiya:1;David Shapiro:1;Min Chong:2;Alan Hom:2
-1992|Alan Hom:MVP
+1992|Alan Hom:MVP;Mike Brazinski:1;David Shapiro:1
 1993|Mike Brazinski:MVP;Mike Brazinski:1;Jeff McJunkin:2;David Shapiro:2;Alex Amezquita:HM;Tom Layton:HM;John Stivoric:HM
 1994|Alex Amezquita:1;Mike Brazinski:1;Jason Buelow:2;Akira Imai:2;Pat Lucignani:2;Dan Warren:2
 1995|Jeff McJunkin:2;Harry Ulrich:2
@@ -758,7 +758,7 @@ ROSTER_EXTRA.push(
  {name:'Larry Mathers',pos:'gk',team:'e1990',yr:1992,label:'Tartans 1991–92',hl:'Goalkeeper from Drexel Hill, Pa. (Upper Darby HS); played in goal in 1991',stats:{ref:72}},
  {name:'George Gaughan',pos:'',team:'e1990',yr:1991,label:'1991 Tartans',hl:'On the 1991 scoring list for the 10-4-3 Tartans'});
 Object.assign(YEARBOOK,{'J.R. Yakubisin':[1989,1990,1991,1992],'Basal Ramzy':[1991,1992],'Larry Mathers':[1991,1992],
- 'John Stivoric':[1991,1992],'Jeff McJunkin':[1991,1992],'Pat Lucignani':[1991,1992]});
+ 'John Stivoric':[1989,1991,1992,1993],'Jeff McJunkin':[1991,1992],'Pat Lucignani':[1991,1992,1993],'Alan Levin':[1992,1993]});
 const PROG92={
 'Terence Sibiya':'Forward from Mbabane, Swaziland. Led the 1991 Tartans with 22 points (10 goals, 2 assists); first-team All-UAA and second-team All-Mid-Atlantic Region that fall',
 'Alan Hom':'Defender from Wyndmoor, Pa. (Chestnut Hill Academy). Four-time All-UAA pick and second-team All-Mid-Atlantic Region as a junior; granted an extra year after an early-season injury in 1991',
@@ -772,6 +772,18 @@ const PROG92={
 'Dan Warren':'Goalkeeper from Warminster, Pa. (William Tennent HS)',
 'John Moran':'From Huntsville, Ala.'};
 for(const[n,t]of Object.entries(PROG92)){const x=ROSTER_EXTRA.find(r=>r.name===n);
+ if(x&&!REAL[n])x.hl=(x.hl?x.hl+' · ':'')+t;
+ else{const o=EXTRA_HL[n]||(x&&x.hl)||'';EXTRA_HL[n]=(o?o+' · ':'')+t}}
+/* 1993 Tartans program notes */
+const PROG93={
+'John Stivoric':'Graduate student and co-captain in 1993; won the university’s Brown Scholarship in 1991 for excellence in academics and athletics',
+'Min Chong':'Senior co-captain in 1993; 49 career points (14 goals, 21 assists) through 1992; Brown Scholarship winner and Alaska’s Gatorade Player of the Year in high school',
+'David Shapiro':'Set the school record with his 25th career shutout in 1992, tying the single-season marks for shutouts (10) and goals-against average (0.54); 121 career saves entering 1993',
+'Mike Brazinski':'First-team All-UAA in 1992, his first season after transferring; 14 points (6 goals, 2 assists) that year',
+'Pat Lucignani':'Fifth on the team in 1992 with 10 points (4 goals, 2 assists)',
+'Jeff McJunkin':'One of the top attacking defenders in the UAA; 2 goals in 1992',
+'Alan Levin':'Lettered as a freshman in 1992 with 5 points (2 goals, 1 assist); all-state at Notre Dame High'};
+for(const[n,t]of Object.entries(PROG93)){const x=ROSTER_EXTRA.find(r=>r.name===n);
  if(x&&!REAL[n])x.hl=(x.hl?x.hl+' · ':'')+t;
  else{const o=EXTRA_HL[n]||(x&&x.hl)||'';EXTRA_HL[n]=(o?o+' · ':'')+t}}
 /* honorees who were also in the roster list keep its number, position and note, and appear once */
