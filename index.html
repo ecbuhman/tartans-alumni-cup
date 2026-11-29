@@ -975,7 +975,8 @@ $('rcSheet').addEventListener('click',e=>{if(e.target.id==='rcSheet')$('rcSheet'
 const COTY={'Nick Gaudioso':[1992,2000,2001,2004],'Arron Lujan':[2009,2012]};
 let myC=COHORTS.find(c=>c.id==='e2000'),opSel=COHORTS.find(c=>c.id==='l1990'),opC=null;
 const opts=sel=>DECADES.map(d=>`<optgroup label="${esc(d.name)}">${COHORTS.filter(c=>c.dec===d).map(c=>`<option value="${c.id}"${c===sel?' selected':''}>${esc(c.name)} (${c.years})</option>`).join('')}</optgroup>`).join('');
-const shooters=c=>c.players.filter(p=>p.pos!=='Keeper').slice(0,5);
+const byRank=(a,b)=>(b.rating||0)-(a.rating||0)||((b.pwr+b.acc+b.cmp)-(a.pwr+a.acc+a.cmp))||a.name.localeCompare(b.name);
+const shooters=c=>c.players.filter(p=>p.pos!=='Keeper').sort(byRank).slice(0,5);
 /* chosen goalkeeper per team (saved on this device); any outfield player can be an emergency keeper */
 const GKEY='tartans-shootout-keepers';
 let GKSEL=(()=>{try{return JSON.parse(localStorage.getItem(GKEY))||{}}catch(e){return{}}})();
@@ -1084,10 +1085,10 @@ function makeDeck(side,get,set){
 const LKEY='tartans-shootout-lineups';
 let LINEUP=(()=>{try{return JSON.parse(localStorage.getItem(LKEY))||{}}catch(e){return{}}})();
 const saveLineup=()=>{try{localStorage.setItem(LKEY,JSON.stringify(LINEUP))}catch(e){}};
-const outfield=c=>c.players.filter(p=>p.pos!=='Keeper');
+const outfield=c=>c.players.filter(p=>p.pos!=='Keeper').sort(byRank);
 /* players from other eras whose careers overlapped this team's years can be picked to shoot */
 const GUESTS={};function guestsOf(c){if(GUESTS[c.id])return GUESTS[c.id];
-  return GUESTS[c.id]=COHORTS.filter(k=>k!==c).flatMap(k=>k.players.filter(p=>!p.sample&&p.pos!=='Keeper'&&(p.seasons||[]).some(y=>y>=c.y0&&y<=c.y1)).map(p=>Object.assign({},p,{guest:k.name})))}
+  return GUESTS[c.id]=COHORTS.filter(k=>k!==c).flatMap(k=>k.players.filter(p=>!p.sample&&p.pos!=='Keeper'&&(p.seasons||[]).some(y=>y>=c.y0&&y<=c.y1)).map(p=>Object.assign({},p,{guest:k.name}))).sort(byRank)}
 function kickersOf(c){const all=[...outfield(c),...guestsOf(c)],names=LINEUP[c.id];
   if(names&&names.length===5){const ps=names.map(n=>all.find(p=>p.name===n)).filter(Boolean);if(ps.length===5)return ps}
   return all.slice(0,5)}
