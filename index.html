@@ -654,7 +654,7 @@ const NAT={"Terence Sibiya":{"aa":[],"rg":[1991]},"Alan Hom":{"aa":[],"rg":[1990
 /* All-Presidents' Athletic Conference picks (CMU was in the PAC through the 1980s; source: CMU men's soccer history). Level isn't listed for 1981-88, so each pick counts +3; MVP +6 */
 /* seasons from the Thistle yearbook team pages (edition N lists the fall N-1 squad; names cleaned from scanned text) */
 const YEARBOOK={"Robert Bell": [1980], "Robert Broach": [1980], "Roberto Canepa": [1980, 1981], "Daniel Carlin": [1980], "Tim Carlin": [1980, 1981], "Joel Dreskin": [1980, 1981, 1982], "Craig Falci": [1980], "Carl Freedman": [1980, 1981], "Jeff Glajch": [1980], "Bruce Hawks": [1980], "Dave Jacobs": [1980, 1981, 1982], "Geoffrey Luce": [1980], "Tony Martignetti": [1980], "Alan McCurdy": [1980], "Michael Minnock": [1980, 1982], "Carl Pavelko": [1980], "John Quain": [1980], "Francisco Quesada": [1980, 1982], "Neil Shapiro": [1980, 1981], "Steve Slack": [1980, 1981], "Daniel Smith": [1980, 1981], "Henry Stone": [1980], "Marc Vueve": [1980], "Richard Williams": [1980, 1981], "Mike Wuenstel": [1980, 1981], "David Yarnall": [1980, 1981], "Jong Yi": [1980], "Robert Borne": [1981, 1982], "Jim Brigham": [1981], "Caleb Corkery": [1981, 1982, 1983, 1984], "Joseph Crute": [1981], "Stephen Fine": [1981], "David Freda": [1981], "Neal Frink": [1981, 1982, 1983, 1984], "Yuri Gawdiak": [1981], "Phil Girard": [1981], "James Gillespie": [1981], "Randy Lipschen": [1981], "Mike Lynch": [1981], "Mike Pastino": [1981, 1983], "Todd Perri": [1981, 1982], "John Pistolessi": [1981], "Owen Ranta": [1981, 1982, 1983, 1984], "Scott Ritter": [1981, 1982, 1983], "Hal Schenck": [1981, 1982, 1983, 1984], "John Willis": [1981, 1982], "Ted Anderer": [1982, 1983, 1984, 1985], "Serge Bignens": [1982], "John Kenney": [1982, 1983, 1984, 1985], "Charlie Lockhead": [1982, 1983, 1984, 1985], "Jean-Pierre Naegeli": [1982], "Alex Tomlinson": [1982, 1983, 1984, 1985], "Kevin Greener": [1982, 1983], "Michael Sternberg": [1982], "Steve Fenstermaker": [1982], "James Steele": [1982], "Steve Pleva": [1982], "Neil Schlerman": [1982], "Alberto Carnet": [1982, 1983], "Daniel Corbert": [1982], "Eric Gardner": [1982], "Jeff Loeffler": [1982], "Thomas Atkinson": [1982], "Sam Montague": [1982, 1983, 1984, 1985], "Stan Rembisz": [1983], "Ned O'Byrne": [1983, 1984, 1985, 1986], "John McNamara": [1983, 1984], "Keith Seto": [1983], "George Campbell": [1983], "Pat Quinlan": [1983, 1984], "Doug Anderson": [1983, 1984, 1985, 1986], "Michael Mattei": [1983], "Victor Lee": [1983], "Dave Molder": [1983], "Alan Mayr": [1984, 1985, 1986, 1987], "Kevin Jung": [1984, 1985, 1986, 1987], "Jamie Ruffing": [1984, 1985, 1986], "David Downey": [1984], "Jeff Russo": [1984, 1985], "Sean Lockhead": [1985], "Scott Lyon": [1985, 1986], "John Semler": [1985, 1986, 1987], "John Spanos": [1985], "Bob Stefanowicz": [1985, 1986, 1987, 1988], "Mark Zoldi": [1985], "George Fennell": [1986, 1987], "Mike Kaneley": [1986], "Allan Lee": [1986], "Binh Nguyen": [1986], "Eddie Park": [1986, 1987], "Chuck Shvanda": [1986, 1987], "Alan Stein": [1986, 1987], "Reid Thiel": [1986], "Geoff Wilson": [1986], "Mike Ferrence": [1987], "Arie Winograd": [1987], "Joseph Schwerha": [1987], "Scott May": [1987], "John O'Malley": [1987], "Jeff Lumby": [1987], "Glen Hoogerwerf": [1987], "Mike Rudolph": [1987], "Farhat Quli": [1987], "Chris Kasabach": [1987]};
-const PAC={"Mike Wuenstel":[[1980,'1']],"Neal Frink":[[1981,''],[1982,''],[1983,''],[1984,'MVP']],"Doug Anderson":[[1985,'1'],[1986,'']],"Kevin Jung":[[1984,''],[1985,'1']],"Charlie Lockhead":[[1985,'']],"Alex Tomlinson":[[1985,'']],"Sam Montague":[[1985,'']],"Alan Hom":[[1988,'']],"Chris Kasabach":[[1988,'']],"Eddie Park":[[1988,'']],"Rob Schaeffer":[[1988,'']],"Chuck Shvanda":[[1988,'']]};
+const PAC={"Mike Wuenstel":[[1980,'1']],"Neal Frink":[[1981,''],[1982,''],[1983,''],[1984,'MVP']],"Doug Anderson":[[1985,'1'],[1986,'']],"Kevin Jung":[[1984,''],[1985,'1']],"Charlie Lockhead":[[1982,''],[1983,''],[1984,''],[1985,'']],"Alex Tomlinson":[[1982,''],[1983,''],[1984,''],[1985,'']],"Sam Montague":[[1985,'']],"Alan Hom":[[1988,'']],"Chris Kasabach":[[1988,'']],"Eddie Park":[[1988,'']],"Rob Schaeffer":[[1988,'']],"Chuck Shvanda":[[1988,'']]};
 const pacPts=n=>(PAC[n]||[]).reduce((a,[y,k])=>a+(k==='MVP'?6:k==='1'?4:3),0);
 const pacText=n=>{const h=PAC[n];if(!h)return'';const m=h.filter(x=>x[1]==='MVP').map(x=>x[0]);return`All-PAC ${h.map(x=>x[0]).join(', ')}${m.length?` (PAC MVP ${m.join(', ')})`:''}`};
 const natLine=n=>{const h=NAT[n];if(!h)return'';return(h.aa.length?` · NSCAA All-American ${h.aa.join(', ')}`:'')+(h.rg.length?` · NSCAA All-Region ${h.rg.join(', ')}`:'')};
@@ -784,6 +784,24 @@ const PROG93={
 'Jeff McJunkin':'One of the top attacking defenders in the UAA; 2 goals in 1992',
 'Alan Levin':'Lettered as a freshman in 1992 with 5 points (2 goals, 1 assist); all-state at Notre Dame High'};
 for(const[n,t]of Object.entries(PROG93)){const x=ROSTER_EXTRA.find(r=>r.name===n);
+ if(x&&!REAL[n])x.hl=(x.hl?x.hl+' · ':'')+t;
+ else{const o=EXTRA_HL[n]||(x&&x.hl)||'';EXTRA_HL[n]=(o?o+' · ':'')+t}}
+/* 1983-86 stat sheets and record pages */
+const STATS8X={
+'Charlie Lockhead':'Four-time All-PAC (1982–85), tied for the most PAC selections. 18 points in 1983, 22 in 1984; the 1986 sheets list him with 35 career assists and 105 points',
+'Alex Tomlinson':'Four-time All-PAC (1982–85), tied for the most PAC selections; 24 career points (8 goals, 8 assists)',
+'Neal Frink':'Four-time All-PAC (1981–84), tied for the most PAC selections; 46 career points (15 goals, 16 assists), with 17 in 1984',
+'Doug Anderson':'Most career goals when he graduated (the 1986 sheets list 38 goals and 17 assists); 23 points in 1986',
+'Sam Montague':'5 shutouts in 1983, a school-record 10 in 1984 and 5 in 1985 for the 12-win team; 140 saves over three seasons',
+'Kevin Jung':'Led the 1986 Tartans with 26 points (8 goals, 10 assists)',
+'Reid Thiel':'Started as a freshman in 1986: 15 games, 53 saves, 6 shutouts',
+'Owen Ranta':'39 career points (10 goals, 19 assists), with 14 in the 1984 PAC title season',
+'Caleb Corkery':'21 career points (6 goals, 9 assists)',
+'Ted Anderer':'Led the 1983 Tartans (9-5) with 11 goals and 27 points; 46 career points',
+'John McNamara':'10 points (4 goals, 2 assists) in 1983',
+'Eddie Park':'14 points (5 goals, 4 assists) as a freshman in 1986',
+'Michael Mattei':'Played 9 games in 1983, with 1 assist'};
+for(const[n,t]of Object.entries(STATS8X)){const x=ROSTER_EXTRA.find(r=>r.name===n);
  if(x&&!REAL[n])x.hl=(x.hl?x.hl+' · ':'')+t;
  else{const o=EXTRA_HL[n]||(x&&x.hl)||'';EXTRA_HL[n]=(o?o+' · ':'')+t}}
 /* honorees who were also in the roster list keep its number, position and note, and appear once */
