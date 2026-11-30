@@ -499,6 +499,18 @@ const plaid='repeating-linear-gradient(90deg,transparent 0 18px,rgba(0,0,0,.25) 
 const THIS_YEAR=2026;
 
 /* ---------- decades and coaches (placeholders) ---------- */
+/* real kits from alumni photos (home, and away when it clashes); era kits override the decade defaults */
+const RED='#c8102e',WH='#f4f4f4';
+const KITS={
+ e1980:{shirt:WH,shorts:WH,socks:WH,num:RED,trim:RED,stripes:1,collar:RED},
+ m1980:{shirt:RED,shorts:WH,socks:RED,num:WH,trim:WH,pat:'pin',stripes:1,collar:WH},
+ l1980:{shirt:WH,shorts:WH,socks:RED,num:RED,trim:RED,pat:'shadow',stripes:1,collar:RED},
+ l1990:{shirt:RED,shorts:WH,socks:RED,num:WH,trim:WH,pat:'hoops',collar:WH},
+ e2000:{shirt:WH,shorts:WH,socks:WH,num:'#1d1e22',trim:'#dcdcdc',pat:'panels',sleeves:'#e6e6e6'}};
+const KITS_AWAY={
+ m1980:{shirt:WH,shorts:RED,socks:WH,num:RED,trim:RED,stripes:1,collar:RED},
+ l1990:{shirt:WH,shorts:RED,socks:WH,num:RED,trim:RED,pat:'panels',sleeves:RED,collar:RED},
+ e2000:{shirt:RED,shorts:WH,socks:RED,num:WH,trim:WH,pat:'panels',sleeves:WH,collar:RED}};
 const DECADES=[
  {y:1980,name:"'80s",style:'Power',bias:[8,-4,0],kit:{shirt:'#c41230',shorts:'#ffffff',socks:'#c41230',num:'#ffffff'},away:{shirt:'#f2f2f2',shorts:'#c41230',socks:'#f2f2f2',num:'#c41230'},gk:{shirt:'#2d9d5a',shorts:'#111',socks:'#2d9d5a'},
   first:['Mike','Dave','Tom','Steve','Jim','Rick','Mark','Paul','Greg','Bob','Ken','Jeff'],
@@ -865,7 +877,7 @@ for(const d of DECADES){
     /* sample players are added after everyone is placed in the era where he played most (see placeByMostSeasons) */
     const fill=()=>{for(const p of players)used.add(p.name);let i=0;while(players.filter(p=>p.pos!=='Keeper').length<7){players.push(mk(['Forward','Midfield','Defense','Forward','Midfield'][i%5],i));i++}
       if(!players.some(p=>p.pos==='Keeper'))players.push(mk('Keeper',0))};
-    COHORTS.push({id,y0,y1,dec:d,name:`${part} ${d.name}`,years:`${y0}–${yy(Math.min(y1,THIS_YEAR))}`,kit:d.kit,gk:d.gk,players,coach:d.coach,realCount:real.length,fill});
+    COHORTS.push({id,y0,y1,dec:d,name:`${part} ${d.name}`,years:`${y0}–${yy(Math.min(y1,THIS_YEAR))}`,kit:KITS[id]||d.kit,away:KITS_AWAY[id]||d.away,gk:d.gk,players,coach:d.coach,realCount:real.length,fill});
   }
 }
 
@@ -1333,8 +1345,8 @@ goStep(1);
 
 /* kit clash: same decade means the opponent wears the away kit */
 function prepMatch(){
-  const clash=myC.dec===opSel.dec;
-  opC=Object.assign({},opSel,{kit:clash?opSel.dec.away:opSel.dec.kit,gk:clash?{shirt:'#7d4cc9',shorts:'#111',socks:'#7d4cc9'}:opSel.dec.gk});
+  const clash=myC.dec===opSel.dec||myC.kit.shirt===opSel.kit.shirt;
+  opC=Object.assign({},opSel,{kit:clash?opSel.away:opSel.kit,gk:clash?{shirt:'#7d4cc9',shorts:'#111',socks:'#7d4cc9'}:opSel.dec.gk});
 }
 const LAST_SAY={};function shout(kind,extra){const c=myC.coach;let q=c.say[kind];if(!q)return false;
   if(Array.isArray(q)){const k=c.name+kind,opts=q.length>1?q.filter(x=>x!==LAST_SAY[k]):q;q=opts[Math.floor(Math.random()*opts.length)];LAST_SAY[k]=q}
@@ -1651,6 +1663,16 @@ function keeper(x,fy,kit,lean,lift,gc,o){
   ctx.fillStyle='#1a1a1a';ctx.beginPath();ctx.arc(-2.6,-61.5+cr,.95,0,7);ctx.arc(2.6,-61.5+cr,.95,0,7);ctx.fill();
   ctx.restore();
 }
+function kitArt(k){if(!k.trim)return;const t=k.trim;ctx.save();
+  ctx.beginPath();ctx.rect(-12.5,-56,25,26);ctx.clip();
+  if(k.pat==='pin'){ctx.fillStyle=t;ctx.globalAlpha=.5;for(let x=-11;x<12;x+=2.6)ctx.fillRect(x,-56,.5,26);ctx.globalAlpha=1}
+  if(k.pat==='shadow'){ctx.fillStyle='rgba(0,0,0,.06)';for(let y=-53;y<-30;y+=4)ctx.fillRect(-13,y,26,2)}
+  if(k.pat==='hoops'){ctx.fillStyle=t;ctx.fillRect(-13,-48.5,26,2.6);ctx.fillRect(-13,-33.2,26,2.6)}
+  if(k.pat==='panels'){ctx.fillStyle=t;ctx.fillRect(-13,-56,3.6,26);ctx.fillRect(9.4,-56,3.6,26)}
+  ctx.restore();
+  if(k.sleeves){ctx.fillStyle=k.sleeves;rr(-16,-55,6,9,3);rr(10,-55,6,9,3)}
+  if(k.stripes){ctx.fillStyle=t;for(const sx of[-15.2,-13.6,-12,10.9,12.5,14.1])ctx.fillRect(sx,-54.5,.7,8)}
+  if(k.collar){ctx.fillStyle=k.collar;rr(-5,-57,10,2.4,1)}}
 /* shooter, seen from behind: o={bob,lean,mine,kick,run,pose,name,skin,hair} */
 function shooter(x,y,kit,no,o){
   const run=o.run,kick=o.kick||0,pose=o.pose||'idle',bob=o.bob||0;
@@ -1671,7 +1693,7 @@ function shooter(x,y,kit,no,o){
     ctx.strokeStyle='rgba(0,0,0,.25)';ctx.lineWidth=.6;ctx.beginPath();for(let x=-10;x<=10;x+=4){ctx.moveTo(x,-33);ctx.lineTo(x*1.2,-17)}ctx.stroke();ctx.restore();
     ctx.fillStyle='#1d1e22';ctx.fillRect(-12,-35,24,2.2);ctx.fillStyle='#e9e2d0';rr(-2.6,-31,5.2,6.5,2);ctx.fillStyle='#8a7a5a';ctx.fillRect(-1.6,-29,1,3);ctx.fillRect(.6,-29,1,3)}
   else{ctx.fillStyle=kit.shorts;rr(-11.5,-33,23,11,3);ctx.fillStyle='rgba(0,0,0,.15)';ctx.fillRect(-0.5,-30,1,8)}
-  ctx.fillStyle=kit.shirt;rr(-12.5,-56,25,26,7);rr(-16,-55,6,9,3);rr(10,-55,6,9,3);
+  ctx.fillStyle=kit.shirt;rr(-12.5,-56,25,26,7);rr(-16,-55,6,9,3);rr(10,-55,6,9,3);kitArt(kit);
   const arm=(sx,hx,hy)=>limb(sx,-50,(sx+hx)/2+(sx<0?-2:2),(-50+hy)/2,hx,hy,o.skin,4.6);
   const sw=run!=null?Math.sin(run)*5:kick>0?(kick-.5)*6:0,pt=pose==='idle'?0:(o.pt==null?1:o.pt),w=Math.sin((o.now||0)/110)*2;
   const tgt=pose==='cheer'?[-17+w,-76,17-w,-76]:pose==='sad'?[-5,-66,5,-66]:[-17,-32+sw,17,-32-sw],idle=[-17,-32+sw,17,-32-sw];
