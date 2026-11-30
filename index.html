@@ -1125,6 +1125,7 @@ const ovrOf=p=>p.pos==='Keeper'?p.ref:(p.rating||Math.round((p.pwr+p.acc+p.cmp)/
 function highlights(c){
   const real=c.players.filter(p=>p.real),out=[];
   for(const y of Object.keys(FINAL4).map(Number).filter(y=>y>=c.y0&&y<=c.y1))out.push(`🏆 ${y} NCAA Final Four: ${FINAL4[y]}`);
+  for(const y of Object.keys(NCAA_NOTES).map(Number).filter(y=>y>=c.y0&&y<=c.y1))out.push(`⚽ ${y} NCAA Tournament: ${NCAA_NOTES[y]}`);
   for(const y of teamTitles(c))out.push(`🏆 ${y} UAA Champions${UAA_TITLES[y].t.startsWith('Co')?' (shared'+UAA_TITLES[y].t.slice(12)+')':''}: ${UAA_TITLES[y].n}`);
   const known=c.players.filter(p=>!p.sample);
   if(!real.length)out.push(c.y0<1987?(known.length?`Carnegie Mellon joined the UAA in 1987, so there are no All-UAA honors from these years. ${known.length} Tartans from the record book.`:'Carnegie Mellon joined the UAA in 1987, so there are no All-UAA honors from these years yet. A sample squad plays for now.'):'The All-UAA list runs through 2023, so a sample squad plays for now.');
@@ -1148,6 +1149,8 @@ const PAC_TITLES={1984:'Shared PAC title'};
 const UAA_TITLES={2000:{t:'Outright champions',n:'Nick Gaudioso UAA Coach of the Year; Adam Hibshman UAA MVP'},2001:{t:'Co-champions with Chicago',n:'Nick Gaudioso UAA Coach of the Year; Adam Hibshman UAA MVP'},2002:{t:'Outright champions',n:'Adam Hibshman UAA MVP for the third straight year'},2003:{t:'Outright champions',n:'Fourth straight UAA title'},2004:{t:'Outright champions',n:'Nick Gaudioso UAA Coach of the Year; Jonathan Browne led the UAA with 20 goals'},2009:{t:'Co-champions with Chicago and Rochester',n:'Arron Lujan UAA Coach of the Year'},2012:{t:'Co-champions with Brandeis, Emory and WashU',n:'Arron Lujan UAA Coach of the Year'}};
 /* NCAA Tournament seasons (CMU men's soccer) and deep runs */
 const NCAA_YEARS=[1994,2000,2001,2002,2003,2004,2005,2008,2009,2012,2013,2015,2016,2018,2022,2026];
+/* tournament notes from alumni, checked against NCAA records */
+const NCAA_NOTES={2000:'Fell to Messiah, the eventual national champion (its first NCAA title)'};
 const FINAL4={2026:'First Final Four in program history'};
 const teamTitles=c=>Object.keys(UAA_TITLES).map(Number).filter(y=>y>=c.y0&&y<=c.y1);
 /* ---------- ratings: one open formula for everyone (shown on every card) ----------
