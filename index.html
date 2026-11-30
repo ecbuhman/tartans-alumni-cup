@@ -506,11 +506,16 @@ const KITS={
  m1980:{shirt:RED,shorts:WH,socks:RED,num:WH,trim:WH,pat:'pin',stripes:1,collar:WH},
  l1980:{shirt:WH,shorts:WH,socks:RED,num:RED,trim:RED,pat:'shadow',stripes:1,collar:RED},
  l1990:{shirt:RED,shorts:WH,socks:RED,num:WH,trim:WH,pat:'hoops',collar:WH},
- e2000:{shirt:WH,shorts:WH,socks:WH,num:'#1d1e22',trim:'#dcdcdc',pat:'panels',sleeves:'#e6e6e6'}};
+ e2000:{shirt:WH,shorts:WH,socks:WH,num:'#1d1e22',trim:'#dcdcdc',pat:'panels',sleeves:'#e6e6e6'},
+ /* 2023 and 2026 photos: white with gray hoops, red numbers */
+ e2020:{shirt:WH,shorts:WH,socks:WH,num:RED,trim:'#9a9ca1',pat:'grayhoops'},
+ m2020:{shirt:WH,shorts:WH,socks:WH,num:RED,trim:'#9a9ca1',pat:'grayhoops'}};
 const KITS_AWAY={
  m1980:{shirt:WH,shorts:RED,socks:WH,num:RED,trim:RED,stripes:1,collar:RED},
  l1990:{shirt:WH,shorts:RED,socks:WH,num:RED,trim:RED,pat:'panels',sleeves:RED,collar:RED},
- e2000:{shirt:RED,shorts:WH,socks:RED,num:WH,trim:WH,pat:'panels',sleeves:WH,collar:RED}};
+ e2000:{shirt:RED,shorts:WH,socks:RED,num:WH,trim:WH,pat:'panels',sleeves:WH,collar:RED},
+ e2020:{shirt:RED,shorts:'#1d1e22',socks:'#1d1e22',num:WH},
+ m2020:{shirt:RED,shorts:'#1d1e22',socks:'#1d1e22',num:WH}};
 const DECADES=[
  {y:1980,name:"'80s",style:'Power',bias:[8,-4,0],kit:{shirt:'#c41230',shorts:'#ffffff',socks:'#c41230',num:'#ffffff'},away:{shirt:'#f2f2f2',shorts:'#c41230',socks:'#f2f2f2',num:'#c41230'},gk:{shirt:'#2d9d5a',shorts:'#111',socks:'#2d9d5a'},
   first:['Mike','Dave','Tom','Steve','Jim','Rick','Mark','Paul','Greg','Bob','Ken','Jeff'],
@@ -1667,6 +1672,7 @@ function kitArt(k){if(!k.trim)return;const t=k.trim;ctx.save();
   ctx.beginPath();ctx.rect(-12.5,-56,25,26);ctx.clip();
   if(k.pat==='pin'){ctx.fillStyle=t;ctx.globalAlpha=.5;for(let x=-11;x<12;x+=2.6)ctx.fillRect(x,-56,.5,26);ctx.globalAlpha=1}
   if(k.pat==='shadow'){ctx.fillStyle='rgba(0,0,0,.06)';for(let y=-53;y<-30;y+=4)ctx.fillRect(-13,y,26,2)}
+  if(k.pat==='grayhoops'){ctx.fillStyle=t;for(let y=-54;y<-30;y+=4.6)ctx.fillRect(-13,y,26,2.2)}
   if(k.pat==='hoops'){ctx.fillStyle=t;ctx.fillRect(-13,-48.5,26,2.6);ctx.fillRect(-13,-33.2,26,2.6)}
   if(k.pat==='panels'){ctx.fillStyle=t;ctx.fillRect(-13,-56,3.6,26);ctx.fillRect(9.4,-56,3.6,26)}
   ctx.restore();
