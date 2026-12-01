@@ -513,13 +513,14 @@ const KITS={
  l2010:{shirt:'#17181b',shorts:'#17181b',socks:'#17181b',num:WH,trim:'#a7a9ae',pat:'band'},
  /* 2023 and 2026 photos: white with gray hoops, red numbers */
  e2020:{shirt:WH,shorts:WH,socks:WH,num:RED,trim:'#9a9ca1',pat:'grayhoops'},
- m2020:{shirt:WH,shorts:WH,socks:WH,num:RED,trim:'#9a9ca1',pat:'grayhoops'}};
+ /* 2026 All-UAA photos: white with fine gray vertical stripes; away black with thin red stripes */
+ m2020:{shirt:WH,shorts:WH,socks:WH,num:RED,trim:'#8e9095',pat:'graypin'}};
 const KITS_AWAY={
  m1980:{shirt:WH,shorts:RED,socks:WH,num:RED,trim:RED,stripes:1,collar:RED},
  l1990:{shirt:WH,shorts:RED,socks:WH,num:RED,trim:RED,pat:'panels',sleeves:RED,collar:RED},
  e2000:{shirt:RED,shorts:WH,socks:RED,num:WH,trim:WH,pat:'panels',sleeves:WH,collar:RED},
  e2020:{shirt:RED,shorts:'#1d1e22',socks:'#1d1e22',num:WH},
- m2020:{shirt:RED,shorts:'#1d1e22',socks:'#1d1e22',num:WH}};
+ m2020:{shirt:'#17181b',shorts:'#17181b',socks:'#17181b',num:WH,trim:RED,pat:'redlines'}};
 const DECADES=[
  {y:1980,name:"'80s",style:'Power',bias:[8,-4,0],kit:{shirt:'#c41230',shorts:'#ffffff',socks:'#c41230',num:'#ffffff'},away:{shirt:'#f2f2f2',shorts:'#c41230',socks:'#f2f2f2',num:'#c41230'},gk:{shirt:'#2d9d5a',shorts:'#111',socks:'#2d9d5a'},
   first:['Mike','Dave','Tom','Steve','Jim','Rick','Mark','Paul','Greg','Bob','Ken','Jeff'],
@@ -619,7 +620,7 @@ const REF_OVERRIDE={'Tom Dougherty':87,'David Shapiro':88,'Zach Stahl':82};
 const POS={f:'Forward',m:'Midfield',d:'Defense',gk:'Keeper'};
 const PLAYER_INFO={'Matthew Bazin':[1,'gk'],'Will Schlough':[4,'m'],'Sean Filipovitz':[7,'m'],'Andrew Park':[9,'f'],'Jonathan Browne':[11,'f'],'Matt Wilkinson':[20,'d'],'Daniel Mastalski':[21,'m']};
 /* 2026 Tartans: current players, all on the Mid 2020s team */
-const MOVE={'Dominic Hoar-Weiler':'m2020'},TOP={'Dominic Hoar-Weiler':5},EXTRA_HL={'Jonathan Browne':'Scored a hat trick in his first college game, a 4-1 win over Juniata to open the 2003 season','Connor Webb':'Listed under his full name, William Webb, on the 2015 stat sheet','Dominic Hoar-Weiler':'3-year captain; scored a corner header vs. Bowdoin, 2026',
+const MOVE={'Dominic Hoar-Weiler':'m2020'},TOP={'Dominic Hoar-Weiler':5},EXTRA_HL={'Jonathan Browne':'Scored a hat trick in his first college game, a 4-1 win over Juniata to open the 2003 season','Connor Webb':'Listed under his full name, William Webb, on the 2015 stat sheet','Dominic Hoar-Weiler':'3-year captain; first-team All-UAA in 2026 after starting all 20 games at center back or defensive midfield, anchoring 11 shutouts; both his goals came in UAA wins, at No. 3 Chicago (4-1) and the game-winner vs. NYU',
  /* 1993 media guide, "Top Tartans" */
  'John Stivoric':'Stopper and 1993 co-captain from Waukesha, Wis.; Mid-Atlantic Region Academic All-American; 8 goals and 8 assists in his career',
  'Min Chong':'1993 co-captain from Anchorage, Alaska; twice an Academic All-American; 14 goals and 21 assists in his career',
@@ -1677,6 +1678,8 @@ function kitArt(k){if(!k.trim)return;const t=k.trim;ctx.save();
   if(k.pat==='pin'){ctx.fillStyle=t;ctx.globalAlpha=.5;for(let x=-11;x<12;x+=2.6)ctx.fillRect(x,-56,.5,26);ctx.globalAlpha=1}
   if(k.pat==='shadow'){ctx.fillStyle='rgba(0,0,0,.06)';for(let y=-53;y<-30;y+=4)ctx.fillRect(-13,y,26,2)}
   if(k.pat==='band'){ctx.fillStyle='#c41230';ctx.fillRect(-13,-51.5,26,2.6);ctx.fillStyle=t;ctx.fillRect(-13,-48.9,26,2.2)}
+  if(k.pat==='graypin'){ctx.fillStyle=t;for(let x=-11.5;x<12;x+=1.9){ctx.globalAlpha=.35+.35*Math.abs(Math.sin(x/4));ctx.fillRect(x,-56,.55,26)}ctx.globalAlpha=1}
+  if(k.pat==='redlines'){ctx.fillStyle=t;for(let y=-54;y<-30;y+=3.4)ctx.fillRect(-13,y,26,.6)}
   if(k.pat==='grayhoops'){ctx.fillStyle=t;for(let y=-54;y<-30;y+=4.6)ctx.fillRect(-13,y,26,2.2)}
   if(k.pat==='hoops'){ctx.fillStyle=t;ctx.fillRect(-13,-48.5,26,2.6);ctx.fillRect(-13,-33.2,26,2.6)}
   if(k.pat==='panels'){ctx.fillStyle=t;ctx.fillRect(-13,-56,3.6,26);ctx.fillRect(9.4,-56,3.6,26)}
