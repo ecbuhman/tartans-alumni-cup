@@ -507,6 +507,8 @@ const KITS={
  l1980:{shirt:WH,shorts:WH,socks:RED,num:RED,trim:RED,pat:'shadow',stripes:1,collar:RED},
  l1990:{shirt:RED,shorts:WH,socks:RED,num:WH,trim:WH,pat:'hoops',collar:WH},
  e2000:{shirt:WH,shorts:WH,socks:WH,num:'#1d1e22',trim:'#dcdcdc',pat:'panels',sleeves:'#e6e6e6'},
+ /* Class of 2006 photo: Adidas red with a lighter mesh chevron and white shoulder stripes */
+ m2000:{shirt:'#d0142c',shorts:WH,socks:RED,num:WH,trim:WH,pat:'chevron',stripes:1},
  /* 2014 photo: white with light gray hoops, red collar and numbers */
  m2010:{shirt:WH,shorts:WH,socks:WH,num:RED,trim:'#c4c6ca',pat:'grayhoops',collar:RED},
  /* 2017 photo: black with a red-and-gray chest band */
@@ -1247,6 +1249,7 @@ function teamStar(c){const r=teamReal(c);
 /* team photos shared by alumni; only the first loads with the card, the rest on tap */
 const TEAM_PHOTOS={e1980:[['team1983.jpg','1983 Tartans \u00b7 9\u20135']],
  e2000:[['team2001.jpg','2001 Tartans \u00b7 UAA co-champions \u00b7 NCAA Tournament']],
+ m2000:[['team2005.jpg','Class of 2006 seniors \u00b7 In the Adidas reds']],
  e2020:[['team2021.jpg','2021 Tartans \u00b7 7\u20136\u20133, in the huddle'],['team2022.jpg','2022 Tartans \u00b7 Celebrating a home win']],
  m2020:[['team2026.jpg','2026 Tartans \u00b7 The win that punched their ticket to the program\u2019s first Final Four'],['team2026b.jpg','2026 Tartans with the coaching staff \u00b7 Beat Bowdoin 4\u20131 in Scranton, Pa., to reach the Final Four'],['team2024.jpg','2024 Tartans \u00b7 8\u20134\u20135, in red-and-black stripes']],
  m1980:[['team1984.jpg','1984 Tartans \u00b7 11\u20132\u20131 \u00b7 PAC Champions'],['team1985.jpg','1985 Tartans \u00b7 12\u20134, a school record for wins'],['team1986.jpg','1986 Tartans']]};
@@ -1679,6 +1682,7 @@ function kitArt(k){if(!k.trim)return;const t=k.trim;ctx.save();
   if(k.pat==='pin'){ctx.fillStyle=t;ctx.globalAlpha=.5;for(let x=-11;x<12;x+=2.6)ctx.fillRect(x,-56,.5,26);ctx.globalAlpha=1}
   if(k.pat==='shadow'){ctx.fillStyle='rgba(0,0,0,.06)';for(let y=-53;y<-30;y+=4)ctx.fillRect(-13,y,26,2)}
   if(k.pat==='band'){ctx.fillStyle='#c41230';ctx.fillRect(-13,-51.5,26,2.6);ctx.fillStyle=t;ctx.fillRect(-13,-48.9,26,2.2)}
+  if(k.pat==='chevron'){ctx.fillStyle='rgba(255,255,255,.22)';ctx.beginPath();ctx.moveTo(-13,-44);ctx.lineTo(0,-36);ctx.lineTo(13,-44);ctx.lineTo(13,-30);ctx.lineTo(-13,-30);ctx.closePath();ctx.fill()}
   if(k.pat==='graypin'){ctx.fillStyle=t;for(let x=-11.5;x<12;x+=1.9){ctx.globalAlpha=.35+.35*Math.abs(Math.sin(x/4));ctx.fillRect(x,-56,.55,26)}ctx.globalAlpha=1}
   if(k.pat==='redlines'){ctx.fillStyle=t;for(let y=-54;y<-30;y+=3.4)ctx.fillRect(-13,y,26,.6)}
   if(k.pat==='grayhoops'){ctx.fillStyle=t;for(let y=-54;y<-30;y+=4.6)ctx.fillRect(-13,y,26,2.2)}
